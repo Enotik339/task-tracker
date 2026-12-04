@@ -6,3 +6,5 @@
 
 ## API
 GET /items -> [{ "id": 1, "name": "..." }]
+
+Тема проєкту: Task Tracker (ToDo-система). Створено сервер на Node.js та Express з endpoint GET /items, який отримує дані з таблиці items бази SQLite. Клієнтська HTML-сторінка за натисканням кнопки "Load items" викликає API та відображає записи списком. Код розміщено в репозиторії GitHub, зміни внесено через окрему гілку та pull request.
