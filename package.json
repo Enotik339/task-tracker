@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Практична 1: клієнт → бекенд → БД (HTML, Node.js + Express, SQLite).",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node backend/server.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
