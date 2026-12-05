@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log*
+coverage
+dist
+build
+.env
+.env.*
+.git
+.DS_Store
+.vscode
+.idea
+backend/*.db

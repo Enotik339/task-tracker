@@ -1,14 +1,45 @@
 # Task Tracker
 
-Практична 1: клієнт → бекенд → БД (HTML, Node.js + Express, SQLite).
+[![CI and Docker delivery](https://github.com/Enotik339/task-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Enotik339/task-tracker/actions/workflows/ci.yml)
 
- http://localhost:3000 і натиснути "Load items".
+Це невеликий застосунок зі списком завдань. Він працює на Node.js, Express та SQLite.
+
+## Запуск локально
+
+```powershell
+npm ci
+npm start
+```
+
+Сервер відкривається за адресою `http://localhost:3000`.
 
 ## API
-GET /items -> [{ "id": 1, "name": "..." }]
 
-Тема проєкту: Task Tracker (ToDo-система). Створено сервер на Node.js та Express з endpoint GET /items, який отримує дані з таблиці items бази SQLite. Клієнтська HTML-сторінка за натисканням кнопки "Load items" викликає API та відображає записи списком. Код розміщено в репозиторії GitHub, зміни внесено через окрему гілку та pull request.
+- `GET /health` перевіряє, чи працює сервер.
+- `GET /items` повертає початковий список.
+- `/tasks` має запити для створення, перегляду, зміни та видалення завдань.
 
-## API документація
-[openapi.yaml](docs/api/openapi.yaml)
+Документація API: [openapi.yaml](docs/api/openapi.yaml).
 
+## Запуск у Docker
+
+Збірка образу та запуск контейнера:
+
+```powershell
+docker build -t task-tracker-api:local .
+docker run --name task-tracker-api --rm -d -p 3001:3000 task-tracker-api:local
+curl.exe -i http://localhost:3001/health
+docker logs task-tracker-api
+docker stop task-tracker-api
+```
+
+Порт `3001` на комп'ютері спрямовується на порт `3000` у контейнері.
+
+## CI/CD
+
+GitHub Actions запускає `npm test` для push і pull request у `main`.
+Після злиття змін у `main` збирається та публікується Docker-образ.
+
+Образ у GHCR: `ghcr.io/enotik339/task-tracker-api:latest`.
+
+Workflow: [переглянути запуски](https://github.com/Enotik339/task-tracker/actions/workflows/ci.yml).

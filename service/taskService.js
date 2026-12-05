@@ -10,14 +10,23 @@ function checkTitle(title) {
 }
 
 function createTaskService(repository) {
+    let lastSuccessfulList = [];
+
   function getById(id) {
     const task = repository.findById(id);
     if (!task) throw new NotFoundError();
     return task;
   }
-
+  
   return {
-    getAll: () => repository.findAll(),
+    getAll() {
+        try {
+            lastSuccessfulList = repository.findAll();
+            return { tasks: lastSuccessfulList, degraded: false };
+            } catch {
+            return { tasks: lastSuccessfulList, degraded: true };
+        }
+    },
     getById,
 
     create(dto) {

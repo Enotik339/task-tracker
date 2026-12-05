@@ -1,21 +1,42 @@
-class ValidationError extends Error {
-  constructor(code, field, message) {
-    super(message);
-    this.status = 400;
-    this.error = 'ValidationError';
+class AppError extends Error {
+  constructor(status, error, code, details = [], retryAfter) {
+    super(code);
+    this.status = status;
+    this.error = error;
     this.code = code;
-    this.details = [{ field, message }];
+    this.details = details;
+    this.retryAfter = retryAfter;
   }
 }
 
-class NotFoundError extends Error {
+class ValidationError extends AppError {
+  constructor(code, field, message) {
+    super(400, 'ValidationError', code, [{ field, message }]);
+  }
+}
+
+class NotFoundError extends AppError {
   constructor() {
-    super('Task not found');
-    this.status = 404;
-    this.error = 'NotFoundError';
-    this.code = 'TASK_NOT_FOUND';
-    this.details = [];
+    super(404, 'NotFoundError', 'TASK_NOT_FOUND');
   }
 }
 
-module.exports = { ValidationError, NotFoundError };
+class ConflictError extends AppError {
+  constructor(code) {
+    super(409, 'ConflictError', code);
+  }
+}
+
+class ServiceUnavailableError extends AppError {
+  constructor(code = 'SERVICE_UNAVAILABLE', retryAfter = 3) {
+    super(503, 'ServiceUnavailableError', code, [], retryAfter);
+  }
+}
+
+module.exports = {
+  AppError,
+  ValidationError,
+  NotFoundError,
+  ConflictError,
+  ServiceUnavailableError,
+};
